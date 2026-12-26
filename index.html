@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ed"><title>다시, 한 장</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#183e36;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:540px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 19px 64px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header b{font: bold 23px Georgia,Batang,serif;letter-spacing:-1px}button,input,textarea{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:9px 12px;min-height:44px;font-size:15px;border-radius:14px}button:active{background:#dadfd5}nav{margin:18px 0;background:#ecece1;padding:4px;border-radius:16px}nav button{flex:1;font-weight:600}nav .on{background:white;box-shadow:0 1px 5px #19393212}.paper{border-radius:24px;background:#fffdf6;overflow:hidden;box-shadow:0 8px 25px #3345380d;border:1px solid #e7e4d8;margin:14px 0 20px}.in{padding:22px 24px 0}small,.dim{color:#546c63;font-size:14px}.tag{letter-spacing:2px;color:#98602a;font-weight:bold;font-size:13px}h1{font:bold clamp(23px,6vw,30px)/1.62 Batang,'AppleMyungjo',serif;letter-spacing:-.045em;margin:15px 0 22px}h2{font-size:20px;line-height:1.5}svg{display:block;width:100%}.primary{background:#174d41;color:white;width:100%;padding:14px;font-weight:bold}.primary:active{background:#276453}.item,input,textarea{display:block;width:100%;padding:15px;border-radius:15px;background:#fffdf7;border:1px solid #e0e1d6;margin:10px 0;text-align:left}.item b{display:block;margin:4px 0}textarea{resize:vertical;min-height:110px}details{margin:18px 0}summary{cursor:pointer;padding:10px 0;font-weight:bold}article{line-height:1.9}#mark{padding:7px}.hint{background:#e7eee4;padding:18px;border-radius:16px;margin:18px 0}dialog{max-width:min(92vw,490px);color:inherit;background:#fffdf6;border:0;border-radius:22px;padding:24px}dialog::backdrop{background:#15372f66}#date{font-size:15px;font-weight:600}button:disabled{opacity:.4}p{margin:12px 0}
+select{font:inherit;color:inherit;background:#fffdf7;padding:11px;border:1px solid #dedfd2;border-radius:12px;width:100%;min-width:0;font-size:15px}.item span{display:block;font-size:14px;margin-top:6px;color:#566d61}.tag{letter-spacing:1px}.filters{display:grid;grid-template-columns:2fr 3fr;gap:6px}article p:first-of-type{font-weight:bold}#mark{white-space:nowrap}.paper .in{padding:12px 20px 10px}.paper details{margin:3px 0}.paper summary{font-size:14px;padding:8px 0}.paper h1{font-size:clamp(20px,5vw,25px);margin:6px 0 12px}.paper:nth-of-type(2){background:#edf3ed}.paper small{font-size:13px}.paper{margin:10px 0 14px}.paper summary::marker{color:#97662c}</style>
+<main><header><b>다시, 한 장</b><button onclick="document.querySelector('dialog').showModal()">이용 안내</button></header>
+<nav><button onclick="tab(0)">오늘</button><button onclick="tab(1)">책장</button><button onclick="tab(2)">책갈피</button></nav><section id="view"></section></main>
+<input type="file" hidden style="display:none" id="upload" accept=".json,application/json,text/plain"><dialog><button onclick="document.querySelector('#upload').click()">카드 파일 다시 불러오기</button><h2>하루 두 장, 천천히</h2><p>매일 자정에 서로 다른 분류와 책에서 두 장을 보여 줍니다. 총 300장을 모두 만나면 다시 처음으로 돌아갑니다. 책장에서는 모든 글을 찾아볼 수 있어요.</p><p>지식·철학은 독서록을 풀어 썼고 성찰은 내 메모를 요약했습니다. 활용은 독서록에서 착안한 활동입니다. 책의 원문 인용은 아닙니다. 책장에서 분류나 책을 선택하세요. 각 카드 아래에서 생각할 질문이나 활동을 펼칠 수 있습니다.</p><p>책갈피와 메모는 현재 기기의 이 브라우저에만 저장됩니다. 사이트 데이터를 지우거나 주소를 바꾸면 이어지지 않아요.</p><p id="mode"></p><button class="primary" onclick="this.closest('dialog').close()">닫기</button></dialog>
+<template id="art"><svg viewBox="0 0 500 130" aria-hidden="true"><circle cx="366" cy="65" r="36" fill="#edb266"/><path fill="#dee4ca" d="M0 61Q60 14 139 56T300 71T500 38V130H0"/><path fill="#a0bca7" d="M0 94Q101 104 206 62T365 88T500 55V130H0"/><path fill="#588978" d="M0 74Q75 55 166 97T366 103T500 81V130H0"/><path fill="#24594c" d="M0 96Q100 81 200 112T430 104L500 91V130H0"/><g fill="#214f42"><path id="pine" d="M70 117V81H60L69 65H63L72 40L81 65H75L84 81H74V117Z"/><use href="#pine" transform="translate(39 31) scale(.7)"/><use href="#pine" transform="translate(405 17) scale(.9)"/></g><path fill="none" stroke="#264e42" stroke-width="2" d="M235 31q7 -2 12 4q3 -7 11 -8m10 -9q5 -1 9 3q3 -5 8 -5"/></svg></template>
+<script>
+const deckKey='dasi-private-v1'
+function prepare(rows){
+ if(!Array.isArray(rows)||rows.length!==300||new Set(rows.map(r=>r.id)).size!==300)throw Error()
+ const clean=x=>{if(typeof x!=='string')throw Error();return x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+ return rows.map((r,i)=>{
+ if(!['지식','철학','성찰','활용'].includes(r.group)|| !/^[a-f0-9]{1,32}$/.test(String(r.id))||!['string','number'].includes(typeof r.id)||!Array.isArray(r.text)||!r.source.includes('『')||(i%2&&rows[i-1].group===r.group))throw Error()
+ return {id:r.id,title:clean(r.title),line:clean(r.line),source:clean(r.source),kind:clean(r.kind),text:r.text.map(clean),q:clean(r.q),group:r.group}
+ })
+}
+function readDeck(){try{return prepare(JSON.parse(localStorage.getItem(deckKey)))}catch{return []}}
+const cards=readDeck(), $=s=>document.querySelector(s),v=$('#view'),key='dasi-reader-v1'
+function day(d=new Date()){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+let today=day(),state={start:today,stars:[],notes:{}},mode=0,offset=0,selected=null,ok=true
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{ok=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));ok=true}catch{ok=false}if($('#warn'))$('#warn').textContent=ok?'':'저장할 수 없는 환경입니다. 창을 닫으면 기록이 사라질 수 있어요.'}
+save()
+$('#mode').textContent=location.protocol==='https:'?'홈 화면에 설치한 뒤 오프라인에서도 열어 보세요. 아이폰에서는 Safari 공유 메뉴, 안드로이드에서는 Chrome 메뉴의 홈 화면 추가를 이용하세요.':'지금은 파일 또는 미리보기 모드입니다. 휴대폰 설치에는 HTTPS 주소가 필요합니다.'
+let filter='',book='',query='',backY=0
+const titles=[...new Set(cards.flatMap(c=>c.source.match(/『[^』]+』/g)||[]))].sort((a,b)=>a.localeCompare(b,'ko'))
+function go(i){backY=scrollY;selected=i;render();scrollTo(0,0)}
+function backList(){selected=null;render();scrollTo(0,backY)}
+function tab(n){filter=book=query="";mode=n;offset=0;selected=null;render();scrollTo(0,0)}
+$('#upload').onchange=async function(){
+ const f=this.files[0];if(!f)return
+ try{if(f.size>3000000)throw Error();const raw=await f.text();prepare(JSON.parse(raw))
+ if(cards.length&&!confirm('카드 목록을 교체할까요? 메모와 책갈피는 유지됩니다.'))return
+ localStorage.setItem(deckKey,raw);location.reload()
+ }catch{alert('저장하지 못했습니다. cards.json 파일과 브라우저 저장 공간을 확인하세요.')}finally{this.value=''}
+}
+function render(){
+if(!cards.length){
+ $('nav').hidden=true;$('nav').style.display='none'
+ v.innerHTML='<div class="paper"><div class="in"><span class="tag">나의 독서록</span><h1>하루 두 장, 읽었던 책을<br>다시 만나는 시간</h1><p>먼저 홈 화면에 설치한 뒤 앱을 열고, 내 파일에서 cards.json을 선택하세요.</p><button id="importDeck" class="primary">카드 300장 불러오기</button><p class="dim">파일은 서버로 보내지 않고 이 브라우저에 저장합니다.</p></div></div>'+$('#art').innerHTML
+ $('#importDeck').onclick=()=>$('#upload').click();return}
+document.querySelectorAll('nav button').forEach((b,i)=>b.className=i===mode?'on':'')
+if(mode&&selected===null){v.innerHTML='<input type="search" placeholder="책 제목, 내용, 내 메모 찾기" aria-label="검색"><div class="filters"><select id="group" aria-label="분류"><option value="">전체 분류</option>'+['지식','철학','성찰','활용'].map(g=>'<option value="'+g+'">'+g+' · '+cards.filter(c=>c.group===g).length+'</option>').join('')+'</select><select id="book" aria-label="도서"><option value="">모든 책</option>'+titles.map(t=>'<option>'+t+'</option>').join('')+'</select></div><small id="total"></small><div id="items"></div>'; $('input[type=search]').value=query;$('#group').value=filter;$('#book').value=book;$('input[type=search]').oninput=$('#group').onchange=$('#book').onchange=list;list();return}
+let date=today+offset,d=new Date(date*86400000),start=((date-state.start)%150+150)%150*2
+let indexes=mode?[selected]:[start,start+1]
+v.innerHTML=(mode?'<button onclick="backList()">‹ 목록으로</button>':'<div class="row"><button aria-label="이전 날" onclick="offset--;render()">←</button><button id="date" onclick="tab(0)">'+d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long',timeZone:'UTC'})+(offset?' · 오늘로':'')+'</button><button aria-label="다음 날" '+(!offset?'disabled':'')+' onclick="offset++;render()">→</button></div>')+
+indexes.map(i=>{let c=cards[i],id=c.id
+return '<section class="paper" id="c'+i+'"><div class="in"><div class="row"><span class="tag">'+c.group+' · '+(mode?(i+1)+' / '+cards.length:(i%2?'두 번째':'첫 번째'))+'</span><button id="mark'+i+'"></button></div><h1>'+c.line+'</h1><small>'+c.source+'</small><br><small>'+c.kind+'</small><details><summary>'+c.title+'</summary><article>'+c.text.map(t=>'<p>'+t+'</p>').join('')+'</article>'+(c.q?'<div class="hint">'+c.q+'</div>':'')+'</details><details><summary id="summary'+i+'">내 생각 남기기'+(state.notes[id]?' · 기록 있음':'')+'</summary><textarea id="note'+i+'" placeholder="떠오르는 장면이나 생각을 적어 보세요." aria-label="내 생각"></textarea><small id="status'+i+'">입력하면 자동 저장됩니다.</small></details></div></section>'}).join('')+'<small id="warn"></small>'+$('#art').innerHTML
+for(let i of indexes){
+let id=cards[i].id,mark=$('#mark'+i),paint=()=>{let b=state.stars.includes(id);mark.textContent=b?'★ 책갈피':'☆ 책갈피';mark.setAttribute('aria-pressed',b)}
+paint();mark.onclick=()=>{state.stars=state.stars.includes(id)?state.stars.filter(x=>x!==id):state.stars.concat(id);save();paint()}
+let ta=$('#note'+i);ta.value=state.notes[id]||'';ta.oninput=()=>{state.notes[id]=ta.value;save();$('#status'+i).textContent=ok?'이 기기에 저장했습니다.':'저장 실패';$('#summary'+i).textContent='내 생각 남기기'+(ta.value?' · 기록 있음':'')}}
+save()}
+function list(){query=$('input[type=search]').value;filter=$('#group').value;book=$('#book').value;let q=query.trim().toLowerCase(),n=0
+$('#items').innerHTML=cards.map((c,i)=>{let id=c.id;if((mode===2&&!state.stars.includes(id))||(filter&&filter!==c.group)||(book&&!c.source.includes(book))||![c.line,c.title,c.source,c.q,state.notes[id]].join(' ').toLowerCase().includes(q))return '';n++;return '<button class="item" onclick="go('+i+')"><small>'+c.group+(state.stars.includes(id)?' ★':'')+(state.notes[id]?' · 메모':'')+'</small><b>'+c.title+'</b>'+c.line+'<span>'+c.source+'</span></button>'}).join('')||'<p>'+(q||filter||book?'조건에 맞는 카드가 없습니다.':'다시 읽고 싶은 문장에 ☆ 책갈피를 눌러 보세요.')+'</p>';$('#total').textContent=n+'장 / 전체 '+cards.length+'장'}
+function refresh(){if(day()!==today&&document.activeElement.tagName!=='TEXTAREA'){today=day();if(!mode&&!offset)render()}}
+setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);render()
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
+</script></html>
